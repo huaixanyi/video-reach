@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.videoreach</groupId>
+        <artifactId>backend</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>app</artifactId>
+    <name>VideoReach AI Application</name>
+    <description>VideoReach AI - Spring Boot 单体应用启动入口</description>
+
+    <dependencies>
+        <!-- Common -->
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>common-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>common-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>common-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>common-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>common-mq</artifactId>
+        </dependency>
+
+        <!-- Business Modules -->
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>system</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>merchant</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>knowledge</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>content</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>media</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>video</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>publishing</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>analytics</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>crm</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.videoreach</groupId>
+            <artifactId>billing</artifactId>
+        </dependency>
+
+        <!-- Database & MyBatis-Plus -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Starters -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

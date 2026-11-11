@@ -1,0 +1,61 @@
+services:
+  # 1. 业务关系型数据库 (PostgreSQL + pgvector 向量检索)
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: videoreach-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: videoreach
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./videoreach_dump.sql:/docker-entrypoint-initdb.d/01_videoreach_dump.sql
+
+  # 2. 缓存与分布式锁 (Redis 7)
+  redis:
+    image: redis:7-alpine
+    container_name: videoreach-redis
+    restart: always
+    command: redis-server --requirepass redispassword
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  # 3. 异步任务消息队列 (RabbitMQ with Management)
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: videoreach-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmqdata:/var/lib/rabbitmq
+
+  # 4. 对象存储服务 (MinIO for video/media storage)
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: videoreach-minio
+    restart: always
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadminpassword
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+volumes:
+  pgdata:
+  redisdata:
+  rabbitmqdata:
+  miniodata:

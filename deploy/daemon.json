@@ -1,0 +1,10 @@
+{
+  "proxies": {
+    "http-proxy": "http://172.21.128.1:10809",
+    "https-proxy": "http://172.21.128.1:10809",
+    "no-proxy": "localhost,127.0.0.1,172.17.0.0/16,172.21.0.0/16"
+  },
+  "registry-mirrors": [
+    "https://docker.m.daocloud.io"
+  ]
+}
