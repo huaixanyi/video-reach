@@ -14,6 +14,8 @@
 
 		- 调用模型：Gemini 3.8 Flash (High) + Gemini 4 Argon
 
+AI对话记录见：chat-session.md
+
 ---
 
 ## 📚 核心文档索引
