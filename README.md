@@ -1,6 +1,20 @@
-# VideoReach AI · 短视频获客运营平台
+# VideoReach AI · 短视频制作平台
 
-> 面向同城实体门店与连锁品牌的 AI 短视频全生命周期获客运营中台。涵盖商家管理、专属 RAG 知识库、选题策划、脚本台本生成、素材切片分析、视频渲染压制、三层合规审核、多平台矩阵排期、全链路数据漏斗分析、自进化优化建议、公域线索 CRM 闭环到店，以及平台 SaaS 计费运营后台。
+- 使用的AI工具
+
+	- vscode + claude code插件 （主要做复杂算法层）
+
+		- claude code调用模型：GPT-6.1-sol (High)
+
+	- chatgpt桌面版中codex （主要做复杂算法层）
+
+		- 调用模型：GPT-6.1-sol (High)
+
+	- Antigravity CLI （主要配合skill做前端UI层）
+
+		- 调用模型：Gemini 3.8 Flash (High) + Gemini 4 Argon
+
+- AI对话记录：见仓库文件夹（chat-session）
 
 ---
 
